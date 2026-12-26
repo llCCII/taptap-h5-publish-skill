@@ -138,7 +138,7 @@ taptap-cli app create-draft --dev-id <DEV> --app-id <APP> --idempotency-key draf
 # 新草稿拿到**新的 version_id 与 revision**，之前读到的 expected 全部作废，必须重新 get-module 读 current_value
 
 # 之后同上：get-module → upload → save-changes → prepare-review-snapshot → precheck-review → submit-review → get-version
-# 实测：线上 V-20261226(1589570) → 新草稿 V-20261227(1601092)，改两张宣传图后重提，status=reviewing
+# 实测：线上 V-20261226(1589570) → 新草稿 V-20261227(1601092)，改两张宣传图后重提 reviewing → 12 分 19 秒后 review_approved/published，status_label 恢复「已上线」
 ```
 
 ## 8. 状态速查

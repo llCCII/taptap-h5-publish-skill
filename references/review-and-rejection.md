@@ -22,10 +22,13 @@
 | 06:10 左右 | `list-versions` 读回：`status=online`，`status_label=已上线（素材待优化）`，`status_reason` 附宣传图整改意见 |
 | 06:16:35 | 按意见重做两张宣传图 → `create-draft` 基于线上版开新草稿 `V-20261227` / version_id 1601092 |
 | 06:19:08 | 换图 → `precheck-review` passed → `submit-review` → `reviewing`（等二审） |
+| 06:31:27 | 二审 `review_approved` → `published`，**12 分 19 秒**通过；`status_label=已上线`（不再带「素材待优化」），`V-20261227` 为当前线上版 |
 
 要点：
 - **过审 ≠ 没意见**：审核会在通过的同时给 `status_label` 加「（素材待优化）」并在 `status_reason` 写整改原文。游戏已经在线，但素材要按意见改完重新提审。
+- **整改通过 = 二审很快 + 标签变干净**：实测换图重提 12 分钟过审，`status_label` 从「已上线（素材待优化）」变回「已上线」。看到标签干净、`status_reason` 消失才算整改完成。
 - 过审后不用撤回；直接 `create-draft` 开新草稿改图重提即可（步骤见 `cli-workflow.md` 第 7 节）。
+- `get-version` 的 `logs[]` 每个事件有 `updated_time`（unix 秒），按它算耗时；`list-versions` 的 `list[]` 同时保留两个 online 版本（旧版带后缀、新版干净），按 `version` 区分。
 
 ## 3. 审核原文（宣传图被批“临时排版感”）
 
