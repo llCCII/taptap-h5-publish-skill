@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  @font-face {
+    font-family: "Smiley Sans";
+    src: url("fonts/SmileySans-Oblique.ttf") format("truetype");
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #070d18; }
+  .wrap { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  /* 背景插画 + 暗部过渡 + 暖色光晕，让标题与场景灯光自然衔接 */
+  .wrap img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0;
+    background:
+      radial-gradient(980px 680px at 31% 46%, rgba(255,150,50,.22) 0%, rgba(255,150,50,.07) 45%, rgba(255,150,50,0) 70%),
+      linear-gradient(90deg, rgba(5,10,20,.94) 0%, rgba(6,12,24,.82) 26%, rgba(7,13,26,.38) 52%, rgba(8,13,25,0) 72%),
+      radial-gradient(1400px 900px at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+
+  /* 标题整体：略微倾斜，像一张贴上去的主视觉海报字 */
+  .lockup { position: absolute; left: 92px; top: 236px; transform: rotate(-4.5deg); transform-origin: left top; }
+
+  /* 主标题：得意黑 + 白到金的渐变 + 深蓝描边 + 立体挤出 + 暖光 */
+  .t1 { position: relative; display: inline-block;
+    font-family: "Smiley Sans", "Microsoft YaHei", sans-serif;
+    font-size: 234px; line-height: 1; letter-spacing: 8px; white-space: nowrap; padding-right: 18px; }
+  .t1 .stk { position: absolute; left: 0; top: 0; z-index: 1; color: #0b1528;
+    -webkit-text-stroke: 24px #0b1528;
+    text-shadow:
+      2px 2px 0 #0b1528, 4px 4px 0 #0b1528, 6px 6px 0 #0b1528, 8px 8px 0 #0b1528,
+      10px 10px 0 #0b1528, 12px 12px 0 #0b1528, 14px 14px 0 #0b1528, 16px 16px 0 #0b1528,
+      18px 18px 0 #0c1830, 20px 20px 0 #0c1830, 22px 22px 0 #0c1830, 24px 24px 0 #0c1830,
+      0 0 44px rgba(255,156,50,.55), 0 0 120px rgba(255,140,40,.36); }
+  .t1 .fil { position: relative; z-index: 2;
+    background: linear-gradient(180deg, #ffffff 0%, #fff6dc 30%, #ffe08f 56%, #ffb83b 80%, #ff9a1a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* 副标题：金色斜切横幅，像游戏 logo 的副标 */
+  .t2 { display: inline-flex; align-items: center; gap: 24px; margin-top: 42px; margin-left: 42px;
+    padding: 12px 58px 30px 54px; border-radius: 22px;
+    background: linear-gradient(100deg, #ffd257 0%, #ffab2e 48%, #ff7f17 100%);
+    border: 9px solid #0b1528;
+    box-shadow: 12px 14px 0 #0b1528, 0 30px 60px rgba(0,0,0,.55), 0 0 80px rgba(255,150,40,.28);
+    font-family: "Smiley Sans", "Microsoft YaHei", sans-serif;
+    font-size: 144px; line-height: 1; letter-spacing: 5px; white-space: nowrap; color: #17112e; }
+  .t2 .spark { display: inline-block; width: 58px; height: 58px; flex: none; }
+
+  /* 点缀：四角星闪光 */
+  .star { position: absolute; z-index: 5; filter: drop-shadow(0 0 12px rgba(255,214,120,.9)); }
+  .star.s1 { left: 1322px; top: 148px; width: 88px; height: 88px; transform: rotate(12deg); }
+  .star.s2 { left: 1254px; top: 84px; width: 34px; height: 34px; }
+  .star.s3 { left: 102px; top: 764px; width: 42px; height: 42px; opacity: .9; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="spark" viewBox="0 0 100 100">
+      <path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0 Z" fill="#fff3c4"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <img class="bg" src="{{BG}}">
+  <div class="scrim"></div>
+
+  <svg class="star s1"><use href="#spark"/></svg>
+  <svg class="star s2"><use href="#spark"/></svg>
+  <svg class="star s3"><use href="#spark"/></svg>
+
+  <div class="lockup">
+    <div class="t1">
+      <span class="stk" aria-hidden="true">{{TITLE}}</span>
+      <span class="fil">{{TITLE}}</span>
+    </div>
+    <div class="t2">
+      <svg class="spark"><use href="#spark"/></svg>
+      <span>{{SUBTITLE}}</span>
+      <svg class="spark"><use href="#spark"/></svg>
+    </div>
+  </div>
+</div>
+</body></html>
